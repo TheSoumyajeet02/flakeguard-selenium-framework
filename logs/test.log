@@ -1,0 +1,5 @@
+2026-04-26 20:09:14,442 - conftest - INFO - Browser launched successfully
+2026-04-26 20:09:19,412 - conftest - INFO - website navigation is succeessfull
+2026-04-26 20:09:19,547 - test_login - INFO - Login successful
+2026-04-26 20:09:19,723 - test_login - INFO - Login button clicked successsfull
+2026-04-26 20:09:20,416 - test_login - INFO - Login successfull
