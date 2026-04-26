@@ -1,6 +1,9 @@
 ## 👩‍💻 Author
 Soumyajeet Mukherjee
 
+## 🌟 Key Achievement
+Built a scalable automation framework from scratch focusing on maintainability and reliability.
+
 # Selenium Python Automation Framework
 
 ## 🚀 Overview
@@ -27,7 +30,9 @@ It follows best practices like Page Object Model (POM), reusable fixtures, and m
 - Logging (console + file)
 - Config-driven execution
 
+
 ---
+
 
 ## 📦 Setup
 
