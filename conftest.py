@@ -4,9 +4,11 @@ from Utilities.logger import get_logger
 from Utilities.config_reader import get_config
 from datetime import datetime
 
-
-def pytest_addoption(parser):
-    parser.addoption("--browser", action="store", default="chrome")
+# def pytest_addoption(parser):
+#     if hasattr(parser, "_browser_added"):
+#         return
+#     parser._browser_added = True
+#     parser.addoption("--browser", action="store", default="chrome")
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -22,9 +24,10 @@ def pytest_runtest_makereport(item, call):
             driver.save_screenshot(file_name)
 
 @pytest.fixture
-def setup(request):
-    browser = request.config.getoption("--browser").lower()
+def setup():
     logger = get_logger(__name__)
+
+    browser = get_config("browser").lower()
 
     if browser == "chrome":
         driver = webdriver.Chrome()
@@ -34,10 +37,13 @@ def setup(request):
         raise Exception(f"Browser '{browser}' is not supported")
 
     logger.info("Browser launched successfully")
+
     driver.get(get_config("base_url"))
-    logger.info("website navigation is succeessfull")
+    logger.info("Website navigation successful")
+
     yield driver
     driver.quit()
+
 
 
 
