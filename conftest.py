@@ -1,6 +1,7 @@
 import pytest
 from selenium import webdriver
 from Utilities.logger import get_logger
+from Utilities.api_client import APIClient
 from Utilities.config_reader import get_config
 from datetime import datetime
 
@@ -43,6 +44,31 @@ def setup():
 
     yield driver
     driver.quit()
+
+
+@pytest.fixture(scope="session")
+def auth_token():
+    client = APIClient()
+
+    payload = {
+        "username": get_config("username"),
+        "password": get_config("password")
+    }
+
+    response = client.post("/login", payload)
+
+    assert response.status_code == 200, "Login failed"
+
+    token = response.json().get("token")
+    assert token is not None, "Token not found in response"
+
+    return token
+
+
+@pytest.fixture
+def auth_client(auth_token):
+    client = APIClient(token=auth_token)
+    return client
 
 
 
